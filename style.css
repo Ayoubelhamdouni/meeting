@@ -1,0 +1,176 @@
+/* c:\webrtc-server\style.css */
+
+html, body {
+    margin: 0;
+    padding: 0; /* تأكد من عدم وجود أي حشوة افتراضية */
+    height: 100%; /* استخدم 100% بدلاً من 100vh لضمان التناسب مع ارتفاع الشاشة الفعلي */
+    overflow: hidden;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background-color: #1a1a1a;
+    color: #e0e0e0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+#video-container {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    background-color: #000;
+}
+
+#remoteVideo {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* يضمن ملء الفيديو للمساحة بدون تشويه */
+}
+
+#localVideo {
+    position: absolute;
+    bottom: 20px;
+    right: 20px;
+    width: 20vw; /* 20% من عرض الشاشة */
+    max-width: 250px;
+    min-width: 120px;
+    border-radius: 10px;
+    border: 2px solid rgba(255, 255, 255, 0.5);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+    transition: all 0.3s ease;
+}
+
+#localVideo:hover {
+    transform: scale(1.1);
+    border-color: #fff;
+}
+
+#controls {
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: rgba(0, 0, 0, 0.6);
+    padding: 10px 20px;
+    border-radius: 50px;
+    display: flex;
+    gap: 15px;
+    opacity: 0; /* إخفاء الأزرار مبدئياً */
+    transition: opacity 0.5s ease;
+}
+
+#video-container:hover #controls {
+    opacity: 1; /* إظهار الأزرار عند مرور الماوس فوق الفيديو */
+}
+
+.control-button {
+    background: #333;
+    border: none;
+    color: white;
+    font-size: 1.5rem; /* حجم الأيقونة/النص */
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: background-color 0.2s ease;
+}
+
+.control-button:hover {
+    background-color: #555;
+}
+
+/* لون مميز لزر إنهاء المكالمة */
+#hangupButton {
+    background-color: #e74c3c;
+}
+
+#hangupButton:hover {
+    background-color: #c0392b;
+}
+
+#status {
+    position: absolute;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: rgba(0, 0, 0, 0.7);
+    padding: 8px 16px;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    z-index: 10;
+}
+
+/* Spinner styles */
+#loadingSpinner {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    border: 6px solid rgba(255, 255, 255, 0.3);
+    border-top: 6px solid #3498db; /* لون الجزء المتحرك */
+    border-radius: 50%;
+    width: 50px;
+    height: 50px;
+    animation: spin 1s linear infinite; /* تطبيق حركة الدوران */
+    z-index: 100; /* تأكد من ظهوره فوق كل شيء */
+}
+
+/* حركة الدوران */
+@keyframes spin {
+    0% {
+        transform: translate(-50%, -50%) rotate(0deg);
+    }
+    100% {
+        transform: translate(-50%, -50%) rotate(360deg);
+    }
+}
+
+/* لإخفاء وإظهار الـ spinner */
+.hidden {
+    display: none;
+}
+
+.visible {
+    display: block;
+}
+
+/* --- قسم التجاوب مع الشاشات المختلفة (Responsiveness) --- */
+
+/* للأجهزة اللوحية والهواتف (بعرض 768 بكسل أو أقل) */
+@media (max-width: 768px) {
+    #localVideo {
+        /* اجعل الفيديو المحلي أكبر قليلاً بالنسبة للشاشة الصغيرة وضعه في الأعلى */
+        width: 30vw;
+        max-width: 180px;
+        top: 15px;
+        right: 15px;
+        bottom: auto; /* ألغِ تثبيته في الأسفل */
+    }
+
+    #controls {
+        /* قلل حجم حاوية الأزرار والمسافات بينها */
+        padding: 8px 15px;
+        gap: 12px;
+        bottom: calc(15px + env(safe-area-inset-bottom)); /* ارفع الأزرار لتجنب شريط النظام */
+        opacity: 1; /* اجعل الأزرار مرئية دائماً على الأجهزة المحمولة */
+    }
+
+    .control-button {
+        /* اجعل الأزرار أصغر قليلاً لتناسب الشاشات الصغيرة */
+        width: 45px;
+        height: 45px;
+        font-size: 1.2rem;
+    }
+
+    #status {
+        /* قلل حجم خط الحالة قليلاً */
+        font-size: 0.8rem;
+        top: 15px;
+        padding: 5px 10px;
+    }
+}
